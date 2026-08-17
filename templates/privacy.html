@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy Policy for the DigiDARA Jobs job discovery, matching, and application-assistance service.">
+  <title>DigiDARA Jobs — Privacy Policy</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='privacy.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#policy">Skip to policy</a>
+  <header class="site-header">
+    <a class="brand" href="/privacy"><span class="mark">D</span><span><strong>DigiDARA</strong><small>Jobs</small></span></a>
+    <a class="header-link" href="#contact">Privacy contact</a>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="Privacy Policy contents">
+      <strong>Contents</strong>
+      <nav>
+        <a href="#information">Information we collect</a>
+        <a href="#linkedin">LinkedIn OAuth</a>
+        <a href="#discovery">Job discovery</a>
+        <a href="#ai">AI processing</a>
+        <a href="#applications">Applications</a>
+        <a href="#security">Security</a>
+        <a href="#retention">Retention and deletion</a>
+        <a href="#third-parties">Third parties</a>
+        <a href="#rights">User rights</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </aside>
+
+    <main id="policy">
+      <section class="hero">
+        <p class="eyebrow">DigiDARA Technologies</p>
+        <h1>Privacy Policy</h1>
+        <p><strong>Effective Date:</strong> {{ effective_date }}</p>
+        <p>This policy explains how DigiDARA Jobs collects, uses, shares, protects, and retains information when providing job discovery, matching, and application-assistance features.</p>
+      </section>
+
+      <section>
+        <h2>1. Introduction</h2>
+        <p>DigiDARA Jobs helps registered users analyze career information, discover and rank relevant opportunities, and manage assisted job applications. This policy applies to information processed by DigiDARA Jobs. Third-party websites and services have their own policies.</p>
+      </section>
+
+      <section id="information">
+        <h2>2. Information We Collect</h2>
+        <p>We may collect account information such as name, email address, and a securely hashed DigiDARA password; Profile and screening-answer information; uploaded resume content; job preferences; saved application answers; connected-portal metadata; jobs, scores, queue status, application outcomes, notifications, operational logs, and provider usage records.</p>
+        <h3>Resume and Profile Information</h3>
+        <p>Depending on what a user provides, resume intelligence may identify skills, technologies, previous job titles, current title, years of experience, seniority, education, degree, projects, certifications, domains, keywords, and locations. Contact information may also be present. DigiDARA uses this information for resume analysis, personalized job discovery, job matching, scoring, ranking, and application preparation.</p>
+      </section>
+
+      <section id="linkedin">
+        <h2>3. LinkedIn Account Connection</h2>
+        <h3>LinkedIn OAuth</h3>
+        <p>DigiDARA does not ask for or store a user's LinkedIn password or LinkedIn MFA code. For OAuth connection, the user authenticates directly on LinkedIn and explicitly authorizes DigiDARA on LinkedIn's authorization screen. LinkedIn returns an authorization code, which the DigiDARA backend exchanges server-side for an OAuth access token.</p>
+        <p>Stored OAuth access and refresh tokens are encrypted. They are not displayed in the UI, returned through normal frontend APIs, or intentionally logged. OAuth browser cookies are not used for the OAuth connection flow. OAuth state is short-lived, user-bound, and single-use to help prevent CSRF, replay, and account swapping.</p>
+        <p>LinkedIn information is accessed only through permissions and API capabilities available to and authorized for the DigiDARA application. OAuth does not automatically provide Easy Apply access, access to all LinkedIn information, or permission to perform every LinkedIn action.</p>
+        <p>Separately, users who enable the existing Playwright application workflow may create a revocable browser session. That workflow can store encrypted LinkedIn session cookies and is not part of OAuth.</p>
+        <h3>Disconnecting LinkedIn</h3>
+        <p>Users can choose <strong>Profile → Connections → LinkedIn OAuth → Disconnect</strong>. DigiDARA then clears stored OAuth token material and connection metadata as implemented. Disconnecting does not delete jobs, resumes, application history, or data held by LinkedIn, and it does not by itself remove the separate Playwright browser session.</p>
+      </section>
+
+      <section id="discovery">
+        <h2>4. Job Discovery and Personalized Job Matching</h2>
+        <p>DigiDARA may combine structured resume intelligence, Profile information, preferred roles, location preferences, and other configured job preferences to search for relevant opportunities. Jobs are normalized, deduplicated, scored, filtered, and ranked for the user.</p>
+        <h3>Apify and Third-Party Job Data</h3>
+        <p>When Apify is configured for LinkedIn discovery, personalized search criteria are sent to the configured Apify Actor and job-listing results are returned to DigiDARA. Job listings remain third-party data; DigiDARA does not claim ownership of them. Apify and job portals process information under their own terms and privacy policies.</p>
+      </section>
+
+      <section id="ai">
+        <h2>5. AI Processing</h2>
+        <p>DigiDARA can use a user-selected Anthropic or Groq model for resume intelligence, job matching, scoring, ranking, application assistance, and a required cover letter where supported. During resume analysis, resume text may be sent to the configured provider to produce evidence-grounded structured fields. Later matching generally uses compact structured resume and Profile information rather than always sending the full raw resume. Data sent to an AI provider is also governed by that provider's terms and privacy policy.</p>
+      </section>
+
+      <section id="applications">
+        <h2>6. Job Applications and Human-in-the-Loop Questions</h2>
+        <p>The workflow may select eligible jobs, place them in a durable queue, check eligibility and portal freshness, process them sequentially, detect screening questions, resume pending work, and require final submission authorization where configured. Automatic application is not supported by every portal, and DigiDARA does not promise that every application will be submitted.</p>
+        <p>When DigiDARA cannot find a safe, verified answer, it does not invent one. The application can enter <strong>NEEDS_USER</strong>, create an in-app <strong>Action Required</strong> notification, and wait. The user can answer and may opt to save that answer to user-scoped answer memory. The application can then resume.</p>
+        <h3>Application History and Submission Evidence</h3>
+        <p>DigiDARA records queue state, attempts, outcomes, manual-review reasons, application history, and submission evidence such as portal and confirmation status. These records support duplicate protection, safety review, troubleshooting, and user-visible history.</p>
+      </section>
+
+      <section>
+        <h2>7. Usage and Cost Tracking</h2>
+        <p>DigiDARA records LLM provider, model, processing stage, token counts, and timestamps. For Apify it may record Actor/run identifiers, requested and returned item counts, duration, provider usage metrics, status, and reported cost. API keys and tokens are not included in normal usage responses.</p>
+        <h3>Notifications</h3>
+        <p>Current notifications are stored and displayed inside DigiDARA, including Action Required notices. The application does not currently configure a third-party email-delivery provider.</p>
+      </section>
+
+      <section>
+        <h2>8. How We Use Information</h2>
+        <p>We use information to provide and secure accounts; build personalized searches; analyze, score, and rank jobs; assist with applications; remember answers at the user's direction; show history and notifications; enforce submission and usage limits; measure provider usage and cost; diagnose failures; and maintain service security and integrity.</p>
+      </section>
+
+      <section id="security">
+        <h2>9. How We Protect Information</h2>
+        <p>DigiDARA uses authenticated sessions, hashed account passwords, user-scoped database queries, user/account isolation, environment-managed secrets, encryption for stored OAuth credentials and configured API credentials, OAuth state validation, replay protection, and sensitive callback-log redaction. No system can guarantee absolute security, and deployment operators must protect encryption keys, database access, backups, ingress logs, and the production environment.</p>
+        <h3>Credential and Token Security</h3>
+        <p>LinkedIn OAuth client secrets and encryption keys remain server-side. OAuth tokens are encrypted at rest and omitted from the UI and normal frontend APIs. DigiDARA does not store LinkedIn passwords or MFA codes. A separately authorized browser-automation session is encrypted and revocable but remains sensitive.</p>
+      </section>
+
+      <section id="retention">
+        <h2>10. Data Retention</h2>
+        <p>DigiDARA currently has no general automated fixed retention period. Account, Profile, resume, job, application, answer-memory, notification, usage, and operational records may remain until deleted where controls exist, or by the deployment operator following a verified request and applicable operational, backup, security, or legal requirements.</p>
+        <h3>Data Deletion</h3>
+        <p>DigiDARA does not currently provide a complete self-service account-deletion endpoint. Users may request account and associated-data deletion using the contact method below. The operator will verify the requester and explain deletion scope, applicable exceptions, and backup handling. Deletion is not represented as immediate or automatic.</p>
+      </section>
+
+      <section id="third-parties">
+        <h2>11. Third-Party Services</h2>
+        <ul>
+          <li><strong>LinkedIn:</strong> optional OAuth connection, job information, and a separate user-authorized browser application workflow.</li>
+          <li><strong>Apify:</strong> configurable LinkedIn job discovery and provider usage reporting.</li>
+          <li><strong>Anthropic or Groq:</strong> configured AI processing for supported analysis and assistance.</li>
+          <li><strong>Job portals:</strong> LinkedIn, Greenhouse, Naukri, and other enabled providers may supply listings or receive application information.</li>
+          <li><strong>Google Fonts:</strong> the primary DigiDARA interface may load font assets from Google-hosted services.</li>
+        </ul>
+        <p>No third-party analytics service, external authentication provider, or outbound email provider is currently configured in the DigiDARA Jobs repository. Deployment operators may use infrastructure providers outside the application and should disclose them where applicable.</p>
+      </section>
+
+      <section id="rights">
+        <h2>12. User Rights</h2>
+        <p>Subject to applicable law and identity verification, users may ask to access, correct, export, restrict, or delete their personal information, or object to certain processing. Users can update Profile information and saved application answers in the UI and disconnect LinkedIn OAuth at any time.</p>
+        <h3>Children's Privacy</h3>
+        <p>DigiDARA Jobs is intended for people seeking employment and is not directed to children. A parent or guardian who believes a child provided personal information should contact the deployment operator.</p>
+      </section>
+
+      <section>
+        <h2>13. Changes to This Privacy Policy</h2>
+        <p>We may update this policy as the service, integrations, or legal requirements change. The effective date will be updated when a revised policy is published. Material changes should be communicated through an appropriate in-product or operational notice.</p>
+      </section>
+
+      <section id="contact">
+        <h2>14. Contact Information</h2>
+        <p>Privacy and data-deletion requests should be sent to DigiDARA Technologies at <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>.</p>
+        {% if 'YOUR-DOMAIN' in contact_email %}
+        <p class="notice"><strong>Deployment notice:</strong> this is a configuration placeholder, not a confirmed operational mailbox. Set <code>PRIVACY_CONTACT_EMAIL</code> to an official monitored address before production deployment.</p>
+        {% endif %}
+      </section>
+    </main>
+  </div>
+
+  <footer><span>DigiDARA Technologies</span><a href="#policy">Back to top</a></footer>
+</body>
+</html>
